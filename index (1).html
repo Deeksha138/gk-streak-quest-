@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GLOBESTREAK 7 — 10-Min Daily World GK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cosmic-dark: #07122e;
+      --cosmic-mid: #112b66;
+      --sky-bright: #2488ff;
+      --gold-light: #ffd166;
+      --gold-main: #ffb703;
+      --gold-deep: #fb8500;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1b439c 0%, #091738 55%, #040b1c 100%);
+      color: #ffffff;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .game-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Mobile-first App Frame */
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      background: linear-gradient(180deg, #0b1c47 0%, #153c8a 42%, #1d64c7 82%, #123678 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    @media (min-width: 500px) {
+      .app-shell {
+        min-height: 92dvh;
+        max-height: 860px;
+        border-radius: 32px;
+        border: 3px solid rgba(255, 196, 54, 0.45);
+      }
+    }
+
+    /* Cosmic Starfield & Light Rays */
+    .starfield {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 18% 12%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 82% 9%, rgba(255,230,150,0.9), transparent),
+        radial-gradient(2px 2px at 72% 26%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 28% 34%, rgba(160,220,255,0.8), transparent),
+        radial-gradient(2.5px 2.5px at 88% 42%, rgba(255,215,100,0.75), transparent),
+        radial-gradient(1.5px 1.5px at 12% 52%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(2px 2px at 64% 16%, rgba(255,255,255,0.8), transparent);
+      z-index: 0;
+    }
+
+    .orbital-ring {
+      position: absolute;
+      top: 115px;
+      left: 50%;
+      width: 280px;
+      height: 96px;
+      transform: translateX(-50%) rotate(-14deg);
+      border: 2px solid rgba(255, 214, 102, 0.45);
+      border-radius: 50%;
+      box-shadow: 0 0 22px rgba(255, 183, 3, 0.35), inset 0 0 12px rgba(120, 210, 255, 0.3);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glossy Game Title */
+    .title-globe {
+      background: linear-gradient(180deg, #ffffff 0%, #a8e0ff 48%, #3da5ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 0 #092256) drop-shadow(0 6px 14px rgba(0, 140, 255, 0.55));
+    }
+
+    .title-streak {
+      background: linear-gradient(180deg, #fff5b8 0%, #ffd166 45%, #fb8500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 0 #5c2600) drop-shadow(0 6px 14px rgba(255, 166, 0, 0.6));
+    }
+
+    /* Animated 3D Stylized Globe */
+    .globe-wrap {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto;
+      animation: floatGlobe 4s ease-in-out infinite;
+    }
+
+    @keyframes floatGlobe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .globe-sphere {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #4cc9f0 0%, #1d6fe8 52%, #091d54 92%);
+      box-shadow:
+        inset -16px -16px 28px rgba(4, 12, 38, 0.85),
+        inset 10px 10px 20px rgba(175, 240, 255, 0.55),
+        0 0 32px rgba(64, 185, 255, 0.65);
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(155, 230, 255, 0.65);
+    }
+
+    .globe-continents {
+      position: absolute;
+      inset: 0;
+      width: 200%;
+      height: 100%;
+      display: flex;
+      animation: spinContinents 16s linear infinite;
+    }
+
+    @keyframes spinContinents {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .globe-grid {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    /* Streak Flame Pulse */
+    .flame-badge {
+      animation: flamePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes flamePulse {
+      0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 10px rgba(255, 166, 0, 0.8)); }
+      50% { transform: scale(1.08) rotate(2deg); filter: drop-shadow(0 0 18px rgba(255, 200, 40, 1)); }
+    }
+
+    /* Glossy Arcade Buttons */
+    .btn-gold {
+      background: linear-gradient(180deg, #ffe066 0%, #ffb703 50%, #f77f00 100%);
+      color: #2b1200;
+      border: 2px solid #fff3b0;
+      box-shadow: 0 5px 0 #9e4700, 0 10px 24px rgba(251, 133, 0, 0.5);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-gold:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #9e4700, 0 4px 12px rgba(251, 133, 0, 0.4);
+    }
+
+    .btn-danger-test {
+      background: linear-gradient(180deg, #ff758f 0%, #ff4d6d 50%, #c9184a 100%);
+      color: #ffffff;
+      border: 2px solid #ffccd5;
+      box-shadow: 0 5px 0 #750927, 0 10px 25px rgba(255, 77, 109, 0.55);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-danger-test:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #750927;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #56cfe1 0%, #2488ff 55%, #1252b8 100%);
+      color: #ffffff;
+      border: 2px solid #bde0fe;
+      box-shadow: 0 4px 0 #092c6b, 0 8px 18px rgba(18, 82, 184, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-blue:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #092c6b;
+    }
+
+    /* Poster-style Medallion Cards */
+    .medallion {
+      background: radial-gradient(circle at 50% 25%, #1d4496 0%, #0b1d47 85%);
+      border: 2.5px solid #ffd166;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Option Card Animations */
+    .option-btn {
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f2352;
+      border: 2px solid rgba(180, 215, 255, 0.9);
+      box-shadow: 0 4px 0 rgba(9, 28, 74, 0.45);
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #ffb703;
+      background: #ffffff;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(9, 28, 74, 0.45);
+    }
+
+    .option-correct {
+      background: linear-gradient(180deg, #38b000 0%, #2b9348 100%) !important;
+      color: #ffffff !important;
+      border-color: #b7efc5 !important;
+      box-shadow: 0 4px 0 #14532d !important;
+    }
+
+    .option-wrong {
+      background: linear-gradient(180deg, #ff4d6d 0%, #d90429 100%) !important;
+      color: #ffffff !important;
+      border-color: #ffccd5 !important;
+      box-shadow: 0 4px 0 #800f2f !important;
+      animation: shakeX 0.35s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .pop-in {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Custom thin scrollbar */
+    .scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell" id="app-shell">
+  <div class="starfield"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP HUD BAR -->
+  <header class="relative z-20 flex items-center justify-between px-4 pt-3.5 pb-2">
+    <div class="flex items-center gap-2 bg-slate-950/55 backdrop-blur-md border border-amber-400/40 rounded-full px-3 py-1.5 shadow-lg">
+      <span class="flame-badge text-lg leading-none">🔥</span>
+      <div class="leading-tight">
+        <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Streak</div>
+        <div class="game-font text-sm font-bold text-white" id="hud-streak">0 Days</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <div class="bg-slate-950/55 backdrop-blur-md border border-sky-400/40 rounded-full px-3 py-1.5 text-right leading-tight shadow-lg">
+        <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">GK Mastery</div>
+        <div class="game-font text-sm font-bold text-amber-300" id="hud-xp">0 XP</div>
+      </div>
+
+      <button id="sound-toggle" aria-label="Toggle Sound" class="w-9 h-9 rounded-full bg-slate-950/55 border border-white/20 flex items-center justify-center text-base hover:bg-slate-900 transition active:scale-95">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main class="relative z-10 flex-1 flex flex-col px-4 pb-4 overflow-y-auto scroll-area">
+
+    <!-- ==================== 1. HOME / DASHBOARD SCREEN ==================== -->
+    <section id="screen-home" class="flex-1 flex flex-col justify-between pop-in">
+      <!-- Title & 3D Globe Hero -->
+      <div class="text-center pt-1 relative">
+        <div class="orbital-ring"></div>
+        <h1 class="game-font text-3xl sm:text-4xl font-extrabold tracking-wide leading-none mb-1">
+          <span class="title-globe">GLOBE</span><span class="title-streak">STREAK 7</span>
+        </h1>
+        <p class="text-xs text-sky-100/90 font-medium tracking-wide mb-3">
+          Just <span class="text-amber-300 font-bold">10 Mins a Day</span> to Master World GK
+        </p>
+
+        <!-- Rotating 3D Stylized Globe + Floating Streak Flame -->
+        <div class="relative py-1">
+          <div class="globe-wrap">
+            <div class="globe-sphere">
+              <div class="globe-continents">
+                <!-- Stylized SVG World Continents Loop -->
+                <svg viewBox="0 0 240 120" class="w-full h-full opacity-90" fill="none">
+                  <path d="M22,28 Q38,20 48,34 T62,52 Q52,68 42,64 T24,48 Z" fill="#4ade80"/>
+                  <path d="M46,72 Q58,70 62,86 T50,108 Q40,104 42,88 Z" fill="#22c55e"/>
+                  <path d="M104,24 Q126,18 142,30 T155,50 Q140,62 126,56 T106,42 Z" fill="#4ade80"/>
+                  <path d="M114,58 Q132,56 138,76 T124,102 Q110,96 112,76 Z" fill="#22c55e"/>
+                  <path d="M168,32 Q192,24 210,38 T216,60 Q196,68 180,58 T166,44 Z" fill="#4ade80"/>
+                  <path d="M188,78 Q206,74 212,88 T196,102 Q184,96 188,78 Z" fill="#22c55e"/>
+                </svg>
+              </div>
+              <div class="globe-grid"></div>
+            </div>
+
+            <!-- Floating Streak Flame Medallion -->
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-b from-amber-300 via-amber-500 to-orange-600 text-slate-950 font-extrabold text-xs px-3.5 py-1 rounded-full border-2 border-white shadow-lg flex items-center gap-1 whitespace-nowrap">
+              <span>🔥</span>
+              <span id="hero-streak-label">START DAY 1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-Day Cycle Progress Tracker -->
+      <div class="bg-slate-950/50 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 mt-4 shadow-xl">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-200">
+            Weekly Cycle (<span id="cycle-week-label">Week 1</span>)
+          </span>
+          <span class="text-[11px] font-semibold text-amber-300" id="cycle-status-text">
+            6 Daily Sessions → Day 7 Test
+          </span>
+        </div>
+
+        <!-- 7 Nodes -->
+        <div class="grid grid-cols-7 gap-1.5 items-center" id="streak-nodes-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Day 7 Compulsory Warning Banner -->
+        <div id="day7-alert-banner" class="mt-3 bg-gradient-to-r from-rose-600/80 via-amber-600/80 to-rose-600/80 border border-amber-300/60 rounded-xl px-3 py-2 flex items-center gap-2.5">
+          <span class="text-lg">🛡️</span>
+          <p class="text-[11px] leading-snug text-white font-medium" id="day7-banner-copy">
+            <strong>Rule:</strong> Every 7th day has a <strong>Compulsory Test</strong>. Score 7/10 or more to pass, or your streak resets!
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Action Card (Changes dynamically between Daily 10-Min GK, Completed Today, and Day 7 Compulsory Test) -->
+      <div class="mt-3.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-1.5">
+          <span id="mode-pill" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-400/25 text-sky-200 border border-sky-300/40">
+            ⏱️ 10-Min Daily Habit
+          </span>
+          <span id="mode-meta" class="text-xs font-bold text-amber-300">5 World GK Qs</span>
+        </div>
+
+        <h2 id="action-title" class="game-font text-xl font-bold text-white leading-tight">
+          Day 1: Global Quick Booster
+        </h2>
+        <p id="action-desc" class="text-xs text-sky-100/90 mt-1 mb-3.5 leading-relaxed">
+          Busy day? Give just 10 minutes to sharpen your World Geography, History, Science & Culture.
+        </p>
+
+        <button id="btn-start-session" class="w-full py-3.5 rounded-xl game-font text-lg font-bold tracking-wide btn-gold flex items-center justify-center gap-2">
+          <span>🚀</span>
+          <span id="btn-start-text">PLAY 10-MIN DAILY GK</span>
+        </button>
+
+        <!-- Secondary action when today is already done -->
+        <button id="btn-practice-extra" class="hidden w-full mt-2.5 py-2.5 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition">
+          ⚡ Play Bonus Practice Round (No Streak Change)
+        </button>
+      </div>
+
+      <!-- Bottom 3 Poster Medallions (10 Min Daily GK | Daily Streak | Day 7 Compulsory Test) -->
+      <div class="grid grid-cols-3 gap-2 mt-3.5">
+        <div class="medallion rounded-2xl p-2 text-center">
+          <div class="text-base mb-0.5">⏱️</div>
+          <div class="game-font text-[11px] font-bold text-white leading-tight">10 MIN</div>
+          <div class="text-[9px] font-bold text-amber-300 uppercase">Daily GK</div>
+        </div>
+        <div class="medallion rounded-2xl p-2 text-center">
+          <div class="text-base mb-0.5">🔥</div>
+          <div class="game-font text-[11px] font-bold text-white leading-tight" id="stat-best-streak">BEST: 0</div>
+          <div class="text-[9px] font-bold text-amber-300 uppercase">Streak</div>
+        </div>
+        <div class="medallion rounded-2xl p-2 text-center">
+          <div class="text-base mb-0.5">🛡️</div>
+          <div class="game-font text-[11px] font-bold text-white leading-tight">DAY 7</div>
+          <div class="text-[9px] font-bold text-rose-300 uppercase">Mega Test</div>
+        </div>
+      </div>
+
+      <!-- Instant Time-Travel / Demo Controls (So user can test Day 1 -> Day 7 right now!) -->
+      <div class="mt-3 pt-2 border-t border-white/10">
+        <div class="flex items-center justify-between text-[11px] text-sky-200/80 mb-1.5">
+          <span>⏩ Fast-Forward Simulator (Test Full 7-Day Cycle):</span>
+          <button id="btn-reset-all" class="text-rose-300 hover:text-rose-200 underline font-semibold">Reset Save</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-sim-next-day" class="py-2 px-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-900 border border-sky-400/35 text-[11px] font-bold text-sky-200 transition active:scale-95">
+            ⏭️ Simulate Next Day
+          </button>
+          <button id="btn-sim-day7" class="py-2 px-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-900 border border-amber-400/45 text-[11px] font-bold text-amber-300 transition active:scale-95">
+            🛡️ Jump to Day 7 Test
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. QUIZ / COMPULSORY TEST SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col justify-between pop-in">
+      <!-- Quiz Header -->
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <button id="btn-quit-quiz" class="px-3 py-1.5 rounded-xl bg-slate-950/55 border border-white/20 text-xs font-bold text-sky-100 hover:bg-slate-900">
+            ✕ Quit
+          </button>
+
+          <div id="quiz-mode-badge" class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-extrabold tracking-wide">
+            DAY 1 • 10-MIN GK
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-slate-950/65 border border-sky-400/40 px-3 py-1.5 rounded-xl">
+            <span class="text-xs">⏱️</span>
+            <span id="session-timer" class="font-mono text-xs font-bold text-white">10:00</span>
+          </div>
+        </div>
+
+        <!-- Question Progress Bar -->
+        <div class="bg-slate-950/50 rounded-full h-3 p-0.5 border border-white/15 overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-300 via-amber-500 to-orange-500 transition-all duration-300" style="width: 20%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] font-bold text-sky-200 mt-1 px-0.5">
+          <span id="quiz-q-counter">Question 1 of 5</span>
+          <span id="quiz-pass-requirement" class="text-amber-300">Goal: Complete Session</span>
+        </div>
+      </div>
+
+      <!-- Floating Question Card -->
+      <div class="my-auto py-2">
+        <div class="bg-white text-slate-900 rounded-3xl p-5 shadow-2xl border-4 border-sky-200/80 relative">
+          <div class="flex items-center justify-between mb-2.5">
+            <span id="q-category" class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800">
+              🌍 World Geography
+            </span>
+            <span id="q-difficulty" class="text-[11px] font-bold text-slate-400">
+              +20 XP
+            </span>
+          </div>
+
+          <h3 id="q-text" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+            Loading question...
+          </h3>
+        </div>
+
+        <!-- Options List -->
+        <div id="options-container" class="grid grid-cols-1 gap-2.5 mt-3.5">
+          <!-- Buttons injected dynamically -->
+          </div>
+
+        <!-- Feedback after answering -->
+        <div id="feedback" class="hidden mt-3.5 bg-slate-950/70 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 pop-in">
+          <div id="fb-title" class="game-font text-base font-bold"></div>
+          <p id="fb-text" class="text-xs text-sky-100/90 mt-1 leading-relaxed"></p>
+          <button id="btn-next" class="w-full mt-3 py-3 rounded-xl game-font text-base font-bold btn-gold">NEXT ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULT SCREEN ==================== -->
+    <section id="screen-result" class="hidden flex-1 flex flex-col justify-center pop-in">
+      <div class="bg-slate-950/55 backdrop-blur-md border border-amber-300/40 rounded-3xl p-5 text-center shadow-2xl">
+        <div id="res-emoji" class="text-6xl mb-1">🎉</div>
+        <h2 id="res-title" class="game-font text-2xl font-bold text-white leading-tight">Session Complete!</h2>
+        <p id="res-sub" class="text-xs text-sky-100/90 mt-1.5 leading-relaxed"></p>
+
+        <div class="grid grid-cols-3 gap-2 mt-4">
+          <div class="medallion rounded-2xl p-2.5">
+            <div class="text-[9px] font-bold text-amber-300 uppercase">Score</div>
+            <div id="res-score" class="game-font text-lg font-bold text-white">0/5</div>
+          </div>
+          <div class="medallion rounded-2xl p-2.5">
+            <div class="text-[9px] font-bold text-amber-300 uppercase">XP Earned</div>
+            <div id="res-xp" class="game-font text-lg font-bold text-white">+0</div>
+          </div>
+          <div class="medallion rounded-2xl p-2.5">
+            <div class="text-[9px] font-bold text-amber-300 uppercase">Streak</div>
+            <div id="res-streak" class="game-font text-lg font-bold text-white">0 🔥</div>
+          </div>
+        </div>
+
+        <div id="res-fact" class="mt-4 text-[11px] leading-relaxed text-sky-100/85 bg-white/10 border border-white/15 rounded-xl px-3 py-2"></div>
+
+        <button id="btn-result-home" class="w-full mt-4 py-3.5 rounded-xl game-font text-lg font-bold tracking-wide btn-gold">🏠 BACK TO HOME</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden absolute left-1/2 -translate-x-1/2 top-16 z-40 max-w-[88%] bg-slate-950/90 border border-amber-300/60 text-white text-xs font-semibold rounded-xl px-3.5 py-2 text-center shadow-xl"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     QUESTION BANK  [category, difficulty, question, options, correctIndex, explanation]
+  ------------------------------------------------------------------ */
+  var CATS = {
+    geo: '🌍 World Geography', hist: '📜 World History', sci: '🔬 Science',
+    sport: '🏅 Sports', cult: '🎭 World Culture', tech: '💻 Technology', ind: '🇮🇳 India'
+  };
+  var XP = { easy: 10, medium: 20, hard: 30 };
+
+  var QS = [
+    // ---------- EASY ----------
+    ['geo','easy','Which city is the capital of Australia?',['Sydney','Melbourne','Canberra','Perth'],2,'Canberra was purpose-built as the capital, a compromise between Sydney and Melbourne.'],
+    ['geo','easy','Which is the largest ocean on Earth?',['Atlantic','Indian','Arctic','Pacific'],3,'The Pacific Ocean covers about one third of the Earth\'s surface.'],
+    ['geo','easy','Which river flows through Cairo, Egypt?',['Nile','Amazon','Tigris','Congo'],0,'The Nile flows north through Cairo into the Mediterranean Sea.'],
+    ['sci','easy','What is the chemical symbol for gold?',['Ag','Au','Gd','Go'],1,'Au comes from the Latin word "aurum".'],
+    ['sci','easy','Which planet is closest to the Sun?',['Venus','Mars','Mercury','Earth'],2,'Mercury is the closest planet to the Sun.'],
+    ['sci','easy','Which gas do plants absorb from the air for photosynthesis?',['Oxygen','Carbon dioxide','Nitrogen','Helium'],1,'Plants take in carbon dioxide and release oxygen.'],
+    ['hist','easy','Who was the first President of the United States?',['Abraham Lincoln','Thomas Jefferson','George Washington','John Adams'],2,'George Washington served from 1789 to 1797.'],
+    ['ind','easy','Which animal is the national animal of India?',['Lion','Elephant','Tiger','Leopard'],2,'The Bengal tiger is India\'s national animal.'],
+    ['ind','easy','Who is known as the "Father of the Nation" in India?',['Jawaharlal Nehru','Mahatma Gandhi','Sardar Patel','B. R. Ambedkar'],1,'Mahatma Gandhi led India\'s non-violent freedom movement.'],
+    ['sport','easy','How many players from one team play on the field in a football (soccer) match?',['9','10','11','12'],2,'Each team plays with 11 players, including the goalkeeper.'],
+    ['cult','easy','Sushi is a traditional dish of which country?',['China','Thailand','Korea','Japan'],3,'Sushi originated in Japan.'],
+    ['tech','easy','What does CPU stand for?',['Central Processing Unit','Computer Personal Unit','Central Program Utility','Core Power Unit'],0,'The CPU is the "brain" of a computer.'],
+    ['geo','easy','Which is the largest country in the world by area?',['Canada','China','Russia','USA'],2,'Russia covers more than 17 million square km.'],
+    ['geo','easy','In which city is the Eiffel Tower located?',['Rome','Paris','London','Madrid'],1,'The Eiffel Tower stands in Paris, France.'],
+    ['sport','easy','In which sport is the Wimbledon championship played?',['Cricket','Golf','Tennis','Badminton'],2,'Wimbledon is the oldest tennis tournament in the world.'],
+    ['ind','easy','In which Indian city is the Taj Mahal located?',['Delhi','Jaipur','Agra','Lucknow'],2,'The Taj Mahal is in Agra, Uttar Pradesh.'],
+    ['tech','easy','Which company was co-founded by Bill Gates and Paul Allen?',['Apple','Microsoft','Google','Intel'],1,'Microsoft was founded in 1975.'],
+    ['geo','easy','Which is the smallest country in the world by area?',['Monaco','Vatican City','San Marino','Malta'],1,'Vatican City covers only about 0.44 sq km.'],
+    ['sci','easy','What is the hardest natural substance on Earth?',['Gold','Iron','Quartz','Diamond'],3,'Diamond is the hardest known natural material.'],
+    ['sci','easy','How many continents are there on Earth?',['5','6','7','8'],2,'Africa, Antarctica, Asia, Australia, Europe, North America and South America.'],
+    ['cult','easy','Which language has the most native speakers in the world?',['English','Mandarin Chinese','Spanish','Hindi'],1,'Mandarin Chinese has the most native speakers.'],
+    ['hist','easy','The ancient pyramids of Giza were built in which country?',['Mexico','Iraq','Egypt','Sudan'],2,'The Great Pyramid of Giza is over 4,500 years old.'],
+
+    // ---------- MEDIUM ----------
+    ['geo','medium','What is the capital of Canada?',['Toronto','Ottawa','Vancouver','Montreal'],1,'Ottawa is the capital, not the bigger city Toronto.'],
+    ['geo','medium','Mount Kilimanjaro, Africa\'s highest peak, is in which country?',['Kenya','Ethiopia','Tanzania','Uganda'],2,'Kilimanjaro is in northern Tanzania.'],
+    ['geo','medium','Which is the largest hot desert in the world?',['Gobi','Kalahari','Arabian','Sahara'],3,'The Sahara covers much of North Africa.'],
+    ['hist','medium','In which year did World War II end?',['1918','1939','1945','1950'],2,'World War II ended in 1945.'],
+    ['hist','medium','Who painted the Mona Lisa?',['Michelangelo','Leonardo da Vinci','Raphael','Van Gogh'],1,'Leonardo da Vinci painted it in the early 1500s.'],
+    ['hist','medium','The French Revolution began in which year?',['1689','1789','1815','1848'],1,'The Storming of the Bastille happened in July 1789.'],
+    ['sci','medium','Approximately how fast does light travel in a vacuum?',['3,000 km/s','30,000 km/s','300,000 km/s','3,000,000 km/s'],2,'Light travels at about 300,000 km per second.'],
+    ['sci','medium','Which vitamin does our body make when exposed to sunlight?',['Vitamin A','Vitamin C','Vitamin D','Vitamin K'],2,'Skin produces Vitamin D in sunlight.'],
+    ['sci','medium','Which part of the cell is called its "powerhouse"?',['Nucleus','Ribosome','Mitochondria','Golgi body'],2,'Mitochondria produce most of the cell\'s energy.'],
+    ['sci','medium','What is the atomic number of carbon?',['4','6','8','12'],1,'Carbon has 6 protons, so its atomic number is 6.'],
+    ['sport','medium','Which country won the FIFA World Cup in 2022?',['France','Brazil','Argentina','Croatia'],2,'Argentina beat France on penalties in the Qatar final.'],
+    ['sport','medium','Which country hosted the 2016 Summer Olympics?',['China','UK','Brazil','Japan'],2,'Rio de Janeiro, Brazil hosted the 2016 Games.'],
+    ['ind','medium','Who wrote the Indian national anthem "Jana Gana Mana"?',['Bankim Chandra Chatterjee','Rabindranath Tagore','Sarojini Naidu','Muhammad Iqbal'],1,'Rabindranath Tagore wrote it.'],
+    ['ind','medium','Which Indian state has the longest coastline?',['Tamil Nadu','Maharashtra','Gujarat','Kerala'],2,'Gujarat has the longest coastline in India.'],
+    ['ind','medium','Who was the first Indian to travel to space?',['Kalpana Chawla','Rakesh Sharma','Sunita Williams','Vikram Sarabhai'],1,'Rakesh Sharma flew to space in 1984.'],
+    ['cult','medium','La Tomatina, the tomato-throwing festival, takes place in which country?',['Italy','Mexico','Spain','Portugal'],2,'La Tomatina is held in Buñol, Spain.'],
+    ['cult','medium','Which country gifted the Statue of Liberty to the United States?',['UK','France','Spain','Italy'],1,'France gifted it in 1886.'],
+    ['tech','medium','What does HTTP stand for?',['HyperText Transfer Protocol','High Transfer Text Process','HyperText Transmission Program','Host Transfer Technical Protocol'],0,'HTTP is the protocol used to load web pages.'],
+    ['tech','medium','Who created the Linux kernel?',['Dennis Ritchie','Linus Torvalds','Richard Stallman','Tim Berners-Lee'],1,'Linus Torvalds released Linux in 1991.'],
+    ['geo','medium','Which strait separates Europe from Africa at the western end of the Mediterranean?',['Bosporus','Strait of Hormuz','Strait of Gibraltar','Malacca Strait'],2,'The Strait of Gibraltar is only about 14 km wide at its narrowest.'],
+    ['sci','medium','Which is the largest planet in our solar system?',['Saturn','Jupiter','Neptune','Uranus'],1,'Jupiter is bigger than all other planets combined.'],
+    ['geo','medium','What is the currency of Japan?',['Yuan','Won','Yen','Baht'],2,'Japan\'s currency is the Yen.'],
+    ['geo','medium','Which one of these countries is landlocked?',['Peru','Chile','Ecuador','Bolivia'],3,'Bolivia has no sea coast.'],
+    ['hist','medium','Genghis Khan founded which empire?',['Ottoman Empire','Mongol Empire','Persian Empire','Roman Empire'],1,'The Mongol Empire became the largest contiguous land empire in history.'],
+
+    // ---------- HARD ----------
+    ['geo','hard','Which is the longest river entirely within Europe?',['Danube','Rhine','Volga','Seine'],2,'The Volga in Russia is about 3,500 km long.'],
+    ['hist','hard','Which treaty formally ended World War I with Germany?',['Treaty of Paris','Treaty of Versailles','Treaty of Vienna','Treaty of Westphalia'],1,'The Treaty of Versailles was signed in 1919.'],
+    ['sci','hard','Which element has the chemical symbol "W"?',['Tungsten','Tin','Titanium','Tellurium'],0,'W comes from "Wolfram", another name for tungsten.'],
+    ['sci','hard','Which particle, confirmed at CERN in 2012, is linked to giving other particles mass?',['Graviton','Higgs boson','Neutrino','Muon'],1,'The Higgs boson was observed at the Large Hadron Collider.'],
+    ['geo','hard','What is the capital of Kazakhstan?',['Almaty','Tashkent','Astana','Bishkek'],2,'It was called Nur-Sultan from 2019 to 2022, then renamed Astana again.'],
+    ['hist','hard','Which of the Seven Wonders of the Ancient World stood in Alexandria, Egypt?',['Hanging Gardens','Lighthouse (Pharos)','Colossus','Temple of Artemis'],1,'The Pharos lighthouse guided ships into Alexandria\'s harbour.'],
+    ['ind','hard','The ruins of the Vijayanagara Empire at Hampi are in which Indian state?',['Andhra Pradesh','Tamil Nadu','Karnataka','Telangana'],2,'Hampi is a UNESCO World Heritage Site in Karnataka.'],
+    ['sport','hard','Which nation has won the most men\'s Cricket World Cups (ODI)?',['India','West Indies','Australia','England'],2,'Australia has won the ODI World Cup six times.'],
+    ['cult','hard','Who was the first woman to win a Nobel Prize?',['Mother Teresa','Marie Curie','Rosalind Franklin','Malala Yousafzai'],1,'Marie Curie won the Physics Nobel in 1903.'],
+    ['geo','hard','Which is the deepest known ocean trench?',['Puerto Rico Trench','Java Trench','Mariana Trench','Tonga Trench'],2,'The Mariana Trench\'s Challenger Deep is about 11 km deep.'],
+    ['geo','hard','Lake Titicaca lies on the border of Peru and which other country?',['Chile','Bolivia','Ecuador','Argentina'],1,'Lake Titicaca is shared by Peru and Bolivia.'],
+    ['hist','hard','In which year did the Berlin Wall fall?',['1985','1987','1989','1991'],2,'The Berlin Wall fell on 9 November 1989.'],
+    ['tech','hard','In which year was the first iPhone released?',['2005','2007','2009','2010'],1,'The first iPhone launched in 2007.']
+  ];
+
+  /* ------------------------------------------------------------------
+     STATE (saved in localStorage, safe fallback to memory)
+  ------------------------------------------------------------------ */
+  var KEY = 'globestreak7_v1';
+  function defaults() {
+    return { streak: 0, best: 0, xp: 0, lastDate: null, offset: 0, lastResult: null, sound: true, seen: [] };
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var o = JSON.parse(raw), d = defaults(); for (var k in d) { if (o[k] !== undefined) d[k] = o[k]; } return d; }
+    } catch (e) {}
+    return defaults();
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var S = load();
+
+  /* ------------------------------------------------------------------
+     DATE HELPERS (virtual date = real date + simulator offset)
+  ------------------------------------------------------------------ */
+  function vnow() { var d = new Date(); d.setDate(d.getDate() + S.offset); return d; }
+  function ds(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function today() { return ds(vnow()); }
+  function dayDiff(a, b) {
+    var pa = a.split('-').map(Number), pb = b.split('-').map(Number);
+    return Math.round((Date.UTC(pb[0], pb[1] - 1, pb[2]) - Date.UTC(pa[0], pa[1] - 1, pa[2])) / 86400000);
+  }
+  function doneToday() { return S.lastDate === today(); }
+  function checkMissed() {
+    if (S.lastDate && S.streak > 0 && dayDiff(S.lastDate, today()) > 1) {
+      S.streak = 0; S.lastResult = 'missed'; save(); return true;
+    }
+    return false;
+  }
+
+  /* ------------------------------------------------------------------
+     DOM + SOUND + TOAST + CONFETTI
+  ------------------------------------------------------------------ */
+  function $(id) { return document.getElementById(id); }
+
+  var ac = null;
+  function tone(f, d, type, delay) {
+    if (!S.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + (delay || 0);
+      o.type = type || 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.15, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t + d + 0.05);
+    } catch (e) {}
+  }
+  function sfxGood() { tone(660, 0.12); tone(880, 0.18, 'sine', 0.1); }
+  function sfxBad() { tone(190, 0.28, 'sawtooth'); }
+  function sfxWin() { tone(523, 0.15); tone(659, 0.15, 'sine', 0.13); tone(784, 0.15, 'sine', 0.26); tone(1047, 0.3, 'sine', 0.4); }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.add('hidden'); }, 2800);
+  }
+
+  function confetti() {
+    var c = $('confetti-canvas'), sh = $('app-shell');
+    c.width = sh.clientWidth; c.height = sh.clientHeight;
+    var ctx = c.getContext('2d'), colors = ['#ffd166', '#ffb703', '#2488ff', '#4cc9f0', '#ff4d6d', '#80ed99'];
+    var ps = [], i;
+    for (i = 0; i < 120; i++) {
+      ps.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.4, vx: (Math.random() - 0.5) * 3,
+        vy: 2 + Math.random() * 4, s: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3,
+        col: colors[(Math.random() * colors.length) | 0] });
+    }
+    var start = Date.now();
+    (function frame() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (var j = 0; j < ps.length; j++) {
+        var p = ps[j]; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.col;
+        ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore();
+      }
+      if (Date.now() - start < 2600) requestAnimationFrame(frame); else ctx.clearRect(0, 0, c.width, c.height);
+    })();
+  }
+
+  var SCREENS = ['screen-home', 'screen-quiz', 'screen-result'];
+  function show(id) {
+    SCREENS.forEach(function (s) {
+      var el = $(s);
+      if (s === id) { el.classList.remove('hidden'); el.classList.remove('pop-in'); void el.offsetWidth; el.classList.add('pop-in'); }
+      else el.classList.add('hidden');
+    });
+    $('app-shell').querySelector('main').scrollTop = 0;
+  }
+
+  /* ------------------------------------------------------------------
+     HOME RENDER
+  ------------------------------------------------------------------ */
+  function cycleInfo() {
+    var done = doneToday(), st = S.streak;
+    var nodesDone = done ? ((st % 7 === 0 && st > 0) ? 7 : st % 7) : st % 7;
+    var cur = done ? 0 : nodesDone + 1;
+    var week = Math.max(0, Math.floor((done ? st - 1 : st) / 7)) + 1;
+    return { done: done, nodesDone: nodesDone, cur: cur, week: week };
+  }
+
+  var PILL_BASE = 'text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ';
+  var BTN_BASE = 'w-full py-3.5 rounded-xl game-font text-lg font-bold tracking-wide flex items-center justify-center gap-2 ';
+
+  function renderHome() {
+    var ci = cycleInfo(), isTest = !ci.done && ci.cur === 7;
+
+    $('hud-streak').textContent = S.streak + (S.streak === 1 ? ' Day' : ' Days');
+    $('hud-xp').textContent = S.xp + ' XP';
+    $('stat-best-streak').textContent = 'BEST: ' + S.best;
+    $('hero-streak-label').textContent = S.streak > 0 ? S.streak + ' DAY STREAK' : 'START DAY 1';
+    $('cycle-week-label').textContent = 'Week ' + ci.week;
+    $('sound-toggle').textContent = S.sound ? '🔊' : '🔇';
+
+    // status text
+    var st;
+    if (isTest) st = 'Today: Compulsory Test 🛡️';
+    else if (ci.nodesDone >= 7) st = 'Week complete 🏆';
+    else st = (7 - (ci.done ? ci.nodesDone : ci.cur)) + (ci.done ? ' more days → Day 7 Test' : ' Daily Sessions → Day 7 Test');
+    $('cycle-status-text').textContent = st;
+
+    // 7 nodes
+    var html = '';
+    for (var i = 1; i <= 7; i++) {
+      var label = '<span class="text-[9px] font-bold ' + (i === 7 ? 'text-rose-300' : 'text-sky-200') + '">' + (i === 7 ? 'TEST' : 'D' + i) + '</span>';
+      var circle;
+      if (i <= ci.nodesDone) {
+        circle = '<div class="w-8 h-8 rounded-full bg-gradient-to-b from-amber-300 to-orange-500 border-2 border-white text-slate-900 font-extrabold text-sm flex items-center justify-center shadow">✓</div>';
+      } else if (i === ci.cur) {
+        circle = '<div class="w-8 h-8 rounded-full ' + (i === 7 ? 'bg-rose-500 border-2 border-rose-200' : 'bg-sky-500 border-2 border-white') + ' text-white font-extrabold text-sm flex items-center justify-center shadow-lg animate-pulse">' + (i === 7 ? '🛡️' : i) + '</div>';
+      } else {
+        circle = '<div class="w-8 h-8 rounded-full bg-slate-900/70 border border-white/20 text-sky-300/70 font-bold text-xs flex items-center justify-center">' + (i === 7 ? '🛡️' : i) + '</div>';
+      }
+      html += '<div class="flex flex-col items-center gap-1">' + circle + label + '</div>';
+    }
+    $('streak-nodes-grid').innerHTML = html;
+
+    // action card
+    var pill = $('mode-pill'), btn = $('btn-start-session'), dayNum = S.streak + 1;
+    if (ci.done) {
+      var failed = S.lastResult === 'testfail';
+      pill.className = PILL_BASE + 'bg-emerald-400/20 text-emerald-200 border-emerald-300/40';
+      pill.textContent = failed ? '💔 Test Not Cleared' : '✅ Done for Today';
+      $('mode-meta').textContent = failed ? 'Streak reset' : 'Streak safe 🔥';
+      $('action-title').textContent = failed ? 'Fresh start tomorrow' : 'Today\'s session complete!';
+      $('action-desc').textContent = failed
+        ? 'You missed the 7/10 pass mark on the Day 7 test, so your streak reset to 0. Come back tomorrow and rebuild it!'
+        : 'Come back tomorrow to keep your streak alive. Until then, try a bonus practice round.';
+      btn.className = BTN_BASE + 'btn-gold opacity-60';
+      btn.disabled = true;
+      $('btn-start-text').textContent = 'COME BACK TOMORROW';
+      $('btn-practice-extra').classList.remove('hidden');
+    } else if (isTest) {
+      pill.className = PILL_BASE + 'bg-rose-500/25 text-rose-200 border-rose-300/50';
+      pill.textContent = '🛡️ Compulsory Test';
+      $('mode-meta').textContent = '10 Qs • Pass 7/10';
+      $('action-title').textContent = 'Day ' + dayNum + ': Mega World GK Test';
+      $('action-desc').textContent = 'Today\'s test is compulsory. 10 questions, 10 minutes, and you need 7 correct. Fail or skip it and your streak resets!';
+      btn.className = BTN_BASE + 'btn-danger-test';
+      btn.disabled = false;
+      $('btn-start-text').textContent = 'TAKE DAY ' + dayNum + ' TEST';
+      $('btn-practice-extra').classList.add('hidden');
+    } else {
+      pill.className = PILL_BASE + 'bg-sky-400/25 text-sky-200 border-sky-300/40';
+      pill.textContent = '⏱️ 10-Min Daily Habit';
+      $('mode-meta').textContent = '5 World GK Qs';
+      $('action-title').textContent = 'Day ' + dayNum + ': Global Quick Booster';
+      var d = 'Busy day? Give just 10 minutes to sharpen your World Geography, History, Science & Culture.';
+      if (S.lastResult === 'missed') d = 'You missed a day, so your streak was reset. No worries, start fresh today!';
+      $('action-desc').textContent = d;
+      btn.className = BTN_BASE + 'btn-gold';
+      btn.disabled = false;
+      $('btn-start-text').textContent = 'PLAY 10-MIN DAILY GK';
+      $('btn-practice-extra').classList.add('hidden');
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     QUIZ ENGINE
+  ------------------------------------------------------------------ */
+  var Q = null;
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = (Math.random() * (i + 1)) | 0, t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  function pick(diff, n) {
+    var all = [], i;
+    for (i = 0; i < QS.length; i++) if (QS[i][1] === diff) all.push(i);
+    var pool = all.filter(function (x) { return S.seen.indexOf(x) < 0; });
+    if (pool.length < n) {
+      S.seen = S.seen.filter(function (x) { return all.indexOf(x) < 0; });
+      pool = all;
+    }
+    var chosen = shuffle(pool).slice(0, n);
+    S.seen = S.seen.concat(chosen);
+    return chosen;
+  }
+
+  function startSession(mode) {
+    var idx;
+    if (mode === 'test') idx = pick('easy', 3).concat(pick('medium', 4), pick('hard', 3));
+    else idx = pick('easy', 2).concat(pick('medium', 2), pick('hard', 1));
+    save();
+    Q = { mode: mode, qs: idx, i: 0, correct: 0, xpGain: 0, locked: false, timeLeft: 600, timer: null };
+    show('screen-quiz');
+    renderQuestion();
+    updateTimer();
+    Q.timer = setInterval(function () {
+      Q.timeLeft--;
+      updateTimer();
+      if (Q.timeLeft <= 0) finish(true);
+    }, 1000);
+  }
+
+  function updateTimer() {
+    var m = Math.floor(Q.timeLeft / 60), s = Q.timeLeft % 60;
+    $('session-timer').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function renderQuestion() {
+    var n = Q.qs.length, q = QS[Q.qs[Q.i]], diff = q[1];
+    Q.locked = false;
+    $('feedback').classList.add('hidden');
+    $('quiz-progress-bar').style.width = (((Q.i + 1) / n) * 100) + '%';
+    $('quiz-q-counter').textContent = 'Question ' + (Q.i + 1) + ' of ' + n;
+    $('quiz-pass-requirement').textContent = Q.mode === 'test' ? 'Pass: 7/10 correct' : (Q.mode === 'daily' ? 'Goal: Complete Session' : 'Bonus Round');
+    $('quiz-mode-badge').textContent = Q.mode === 'test' ? 'DAY ' + (S.streak + 1) + ' • COMPULSORY TEST'
+      : (Q.mode === 'daily' ? 'DAY ' + (S.streak + 1) + ' • 10-MIN GK' : 'BONUS PRACTICE');
+    $('q-category').textContent = CATS[q[0]];
+    $('q-difficulty').textContent = '+' + XP[diff] + ' XP';
+    $('q-text').textContent = q[2];
+
+    var opts = shuffle(q[3].map(function (t, k) { return { t: t, ok: k === q[4] }; }));
+    var box = $('options-container');
+    box.innerHTML = '';
+    opts.forEach(function (o, k) {
+      var b = document.createElement('button');
+      b.className = 'option-btn w-full text-left px-4 py-3 rounded-2xl font-bold text-sm flex items-center gap-3';
+      var badge = document.createElement('span');
+      badge.className = 'w-6 h-6 shrink-0 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold flex items-center justify-center';
+      badge.textContent = 'ABCD'.charAt(k);
+      var txt = document.createElement('span');
+      txt.textContent = o.t;
+      b.appendChild(badge); b.appendChild(txt);
+      b.addEventListener('click', function () { answer(b, o, box); });
+      b._ok = o.ok;
+      box.appendChild(b);
+    });
+  }
+
+  function answer(btn, opt, box) {
+    if (Q.locked) return;
+    Q.locked = true;
+    var q = QS[Q.qs[Q.i]];
+    var btns = box.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) { btns[i].disabled = true; if (btns[i]._ok) btns[i].classList.add('option-correct'); }
+    if (opt.ok) {
+      Q.correct++; Q.xpGain += XP[q[1]]; sfxGood();
+      $('fb-title').textContent = 'Correct! 🎉';
+    } else {
+      btn.classList.add('option-wrong'); sfxBad();
+      $('fb-title').textContent = 'Wrong answer 😅';
+    }
+    $('fb-text').textContent = q[5];
+    $('btn-next').textContent = (Q.i === Q.qs.length - 1) ? 'FINISH 🏁' : 'NEXT ➡️';
+    $('feedback').classList.remove('hidden');
+    $('feedback').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function next() {
+    if (!Q.locked) return;
+    Q.i++;
+    if (Q.i >= Q.qs.length) finish(false); else renderQuestion();
+  }
+
+  function finish(timeUp) {
+    clearInterval(Q.timer);
+    var n = Q.qs.length, r = { emoji: '🎉', title: '', sub: '', gain: Q.xpGain, win: false, fact: '' };
+    var mode = Q.mode;
+
+    if (mode === 'practice') {
+      S.xp += Q.xpGain;
+      r.emoji = '🎯'; r.title = 'Bonus Round Done!';
+      r.sub = 'Your streak is unchanged, but you earned XP. Keep practicing!';
+    } else if (mode === 'daily') {
+      if (timeUp && Q.i < n) {
+        r.emoji = '⏰'; r.title = 'Time Up!'; r.gain = 0;
+        r.sub = 'Your 10 minutes ran out before you finished. You can try again today.';
+      } else {
+        S.streak++; S.best = Math.max(S.best, S.streak);
+        var bonus = S.streak * 5;
+        r.gain = Q.xpGain + bonus; S.xp += r.gain;
+        S.lastDate = today(); S.lastResult = 'ok'; r.win = true;
+        r.title = 'Day ' + S.streak + ' Complete!';
+        r.sub = 'Streak bonus +' + bonus + ' XP. See you tomorrow!';
+      }
+    } else { // test
+      if (Q.correct >= 7) {
+        S.streak++; S.best = Math.max(S.best, S.streak);
+        var b2 = S.streak * 5 + 50;
+        r.gain = Q.xpGain + b2; S.xp += r.gain;
+        S.lastDate = today(); S.lastResult = 'ok'; r.win = true;
+        r.emoji = '🏆'; r.title = 'Test Passed! Day ' + S.streak;
+        r.sub = 'Weekly test cleared! Streak and test bonus: +' + b2 + ' XP.';
+      } else {
+        S.xp += Q.xpGain; S.streak = 0;
+        S.lastDate = today(); S.lastResult = 'testfail';
+        r.emoji = '💔'; r.title = 'Test Not Cleared';
+        r.sub = (timeUp ? 'Time ran out. ' : '') + 'You needed 7/10. Your streak was reset, but you can start again tomorrow.';
+      }
+    }
+    save();
+
+    $('res-emoji').textContent = r.emoji;
+    $('res-title').textContent = r.title;
+    $('res-sub').textContent = r.sub;
+    $('res-score').textContent = Q.correct + '/' + n;
+    $('res-xp').textContent = '+' + r.gain;
+    $('res-streak').textContent = S.streak + ' 🔥';
+    $('res-fact').textContent = r.win ? 'Fun fact: Just 10 minutes a day adds up to 1,800+ new questions a year!' : '';
+    $('res-fact').classList.toggle('hidden', !r.win);
+    Q = null;
+    show('screen-result');
+    renderHome();
+    if (r.win) { sfxWin(); confetti(); }
+  }
+
+  function quit() {
+    if (!Q) return;
+    var ok = true;
+    try { ok = window.confirm('Quit this session? Your progress will not be saved.'); } catch (e) {}
+    if (!ok) return;
+    clearInterval(Q.timer); Q = null;
+    show('screen-home'); renderHome();
+  }
+
+  /* ------------------------------------------------------------------
+     EVENTS
+  ------------------------------------------------------------------ */
+  $('btn-start-session').addEventListener('click', function () {
+    if (doneToday()) return;
+    var ci = cycleInfo();
+    startSession(ci.cur === 7 ? 'test' : 'daily');
+  });
+  $('btn-practice-extra').addEventListener('click', function () { startSession('practice'); });
+  $('btn-next').addEventListener('click', next);
+  $('btn-quit-quiz').addEventListener('click', quit);
+  $('btn-result-home').addEventListener('click', function () { show('screen-home'); renderHome(); });
+
+  $('sound-toggle').addEventListener('click', function () {
+    S.sound = !S.sound; save(); $('sound-toggle').textContent = S.sound ? '🔊' : '🔇';
+    if (S.sound) tone(660, 0.12);
+  });
+
+  $('btn-sim-next-day').addEventListener('click', function () {
+    S.offset++;
+    var missed = checkMissed();
+    save(); renderHome();
+    toast(missed ? 'You missed a day, your streak was reset 💔' : 'Moved to next day: ' + today());
+  });
+
+  $('btn-sim-day7').addEventListener('click', function () {
+    var y = vnow(); y.setDate(y.getDate() - 1);
+    S.streak = 6; S.lastDate = ds(y); S.lastResult = null;
+    save(); renderHome();
+    toast('Day 7 Test unlocked 🛡️');
+  });
+
+  $('btn-reset-all').addEventListener('click', function () {
+    var ok = true;
+    try { ok = window.confirm('Delete all progress?'); } catch (e) {}
+    if (!ok) return;
+    S = defaults(); save(); renderHome(); toast('Save reset');
+  });
+
+  /* ------------------------------------------------------------------
+     INIT
+  ------------------------------------------------------------------ */
+  var missedOnLoad = checkMissed();
+  renderHome();
+  if (missedOnLoad) toast('You missed a day, your streak was reset 💔');
+})();
+</script>
+</body>
+</html>
