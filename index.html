@@ -1041,7 +1041,7 @@
   ------------------------------------------------------------------ */
   var GKEY = 'globestreak7_gemini_key';
   var MKEY = 'globestreak7_gemini_model';
-  var GEMINI_MODELS = ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
+  var GEMINI_MODELS = ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
   var lastMissed = [];
 
   function getKey() { try { return localStorage.getItem(GKEY) || ''; } catch (e) { return ''; } }
@@ -1063,25 +1063,47 @@
     try { pref = localStorage.getItem(MKEY); } catch (e) {}
     var list = pref ? [pref].concat(GEMINI_MODELS.filter(function (m) { return m !== pref; })) : GEMINI_MODELS;
 
-    function tryModel(i) {
-      if (i >= list.length) return Promise.reject(new Error('No Gemini model responded. Please try again later.'));
-      return fetch('https://generativelanguage.googleapis.com/v1beta/models/' + list[i] + ':generateContent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-      }).then(function (r) {
-        if (r.status === 404) return tryModel(i + 1);
-        return r.json().then(function (j) {
-          if (!r.ok) throw new Error((j && j.error && j.error.message) || ('Request failed (' + r.status + ')'));
-          var parts = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
-          var t = parts ? parts.map(function (p) { return p.text || ''; }).join('') : '';
-          if (!t) throw new Error('Gemini returned an empty answer.');
-          try { localStorage.setItem(MKEY, list[i]); } catch (e) {}
-          return t.replace(/\*\*/g, '').replace(/^\s*[*#]+\s?/gm, '• ').trim();
+    function wait(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+
+    // One pass over the model list. Busy/unavailable models (429, 500, 503) and unknown names (404) move on to the next model.
+    function oneRound() {
+      var busy = false, lastMsg = '';
+      function tryModel(i) {
+        if (i >= list.length) {
+          var err = new Error(busy ? 'BUSY' : (lastMsg || 'No Gemini model responded.'));
+          err.busy = busy;
+          return Promise.reject(err);
+        }
+        return fetch('https://generativelanguage.googleapis.com/v1beta/models/' + list[i] + ':generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        }).then(function (r) {
+          if ([404, 429, 500, 503].indexOf(r.status) >= 0) {
+            if (r.status !== 404) busy = true;
+            return r.json().catch(function () { return {}; }).then(function (j) {
+              lastMsg = (j && j.error && j.error.message) || lastMsg;
+              return tryModel(i + 1);
+            });
+          }
+          return r.json().then(function (j) {
+            if (!r.ok) throw new Error((j && j.error && j.error.message) || ('Request failed (' + r.status + ')'));
+            var parts = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
+            var t = parts ? parts.map(function (p) { return p.text || ''; }).join('') : '';
+            if (!t) throw new Error('Gemini returned an empty answer.');
+            try { localStorage.setItem(MKEY, list[i]); } catch (e) {}
+            return t.replace(/\*\*/g, '').replace(/^\s*[*#]+\s?/gm, '• ').trim();
+          });
         });
-      });
+      }
+      return tryModel(0);
     }
-    return tryModel(0);
+
+    // If every model was busy, wait a moment and try the whole list once more.
+    return oneRound().catch(function (e) {
+      if (e && e.busy) return wait(2500).then(oneRound);
+      throw e;
+    });
   }
 
   function runGemini(btn, out, prompt, idleLabel) {
@@ -1095,7 +1117,9 @@
     askGemini(prompt).then(function (t) {
       out.textContent = t; btn.textContent = idleLabel; btn.disabled = false;
     }).catch(function (e) {
-      out.textContent = 'Gemini error: ' + (e && e.message ? e.message : 'something went wrong') + '. Check your API key and internet, then try again.';
+      out.textContent = (e && e.busy)
+        ? 'Gemini is very busy right now. Please wait a minute and tap the button again.'
+        : 'Gemini error: ' + (e && e.message ? e.message : 'something went wrong') + '. Check your API key and internet, then try again.';
       btn.textContent = idleLabel; btn.disabled = false;
     });
   }
