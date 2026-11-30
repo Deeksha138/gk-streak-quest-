@@ -428,6 +428,20 @@
         </div>
       </div>
 
+      <!-- Gemini AI (optional) -->
+      <div class="mt-3 bg-slate-950/50 border border-sky-400/30 rounded-2xl p-3">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold text-sky-200">✨ Gemini AI (optional)</span>
+          <span id="gem-status" class="text-[10px] font-bold text-amber-300">Not connected</span>
+        </div>
+        <p class="text-[10px] text-sky-100/80 leading-snug mb-2">Add your free Gemini API key to get AI explanations after each question and study tips after a session. The key stays only in your browser. Get one at aistudio.google.com</p>
+        <div class="flex gap-2">
+          <input id="gem-key" type="password" autocomplete="off" placeholder="Paste Gemini API key" class="flex-1 min-w-0 rounded-lg bg-slate-900/80 border border-white/20 px-2.5 py-2 text-xs text-white" style="user-select:text;-webkit-user-select:text">
+          <button id="gem-save" class="px-3 rounded-lg btn-blue text-xs font-bold">Save</button>
+        </div>
+        <button id="gem-clear" class="hidden mt-1.5 text-[10px] underline text-rose-300">Remove key</button>
+      </div>
+
       <!-- Instant Time-Travel / Demo Controls (So user can test Day 1 -> Day 7 right now!) -->
       <div class="mt-3 pt-2 border-t border-white/10">
         <div class="flex items-center justify-between text-[11px] text-sky-200/80 mb-1.5">
@@ -500,7 +514,9 @@
         <div id="feedback" class="hidden mt-3.5 bg-slate-950/70 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 pop-in">
           <div id="fb-title" class="game-font text-base font-bold"></div>
           <p id="fb-text" class="text-xs text-sky-100/90 mt-1 leading-relaxed"></p>
-          <button id="btn-next" class="w-full mt-3 py-3 rounded-xl game-font text-base font-bold btn-gold">NEXT ➡️</button>
+          <button id="btn-gemini" class="w-full mt-3 py-2.5 rounded-xl text-xs font-bold btn-blue">✨ Explain with Gemini</button>
+        <div id="gemini-out" class="hidden mt-2.5 text-xs leading-relaxed text-sky-50 bg-white/10 border border-sky-300/30 rounded-xl px-3 py-2.5"></div>
+        <button id="btn-next" class="w-full mt-3 py-3 rounded-xl game-font text-base font-bold btn-gold">NEXT ➡️</button>
         </div>
       </div>
     </section>
@@ -528,6 +544,9 @@
         </div>
 
         <div id="res-fact" class="mt-4 text-[11px] leading-relaxed text-sky-100/85 bg-white/10 border border-white/15 rounded-xl px-3 py-2"></div>
+
+        <button id="btn-gemini-tips" class="hidden w-full mt-4 py-2.5 rounded-xl text-xs font-bold btn-blue">✨ Get Gemini study tips for missed questions</button>
+        <div id="gemini-tips-out" class="hidden mt-2.5 text-xs leading-relaxed text-left text-sky-50 bg-white/10 border border-sky-300/30 rounded-xl px-3 py-2.5"></div>
 
         <button id="btn-result-home" class="w-full mt-4 py-3.5 rounded-xl game-font text-lg font-bold tracking-wide btn-gold">🏠 BACK TO HOME</button>
       </div>
@@ -832,7 +851,7 @@
     if (mode === 'test') idx = pick('easy', 3).concat(pick('medium', 4), pick('hard', 3));
     else idx = pick('easy', 2).concat(pick('medium', 2), pick('hard', 1));
     save();
-    Q = { mode: mode, qs: idx, i: 0, correct: 0, xpGain: 0, locked: false, timeLeft: 600, timer: null };
+    Q = { mode: mode, qs: idx, i: 0, correct: 0, xpGain: 0, locked: false, timeLeft: 600, timer: null, missed: [], chosen: '' };
     show('screen-quiz');
     renderQuestion();
     updateTimer();
@@ -852,6 +871,10 @@
     var n = Q.qs.length, q = QS[Q.qs[Q.i]], diff = q[1];
     Q.locked = false;
     $('feedback').classList.add('hidden');
+    $('gemini-out').classList.add('hidden');
+    $('gemini-out').textContent = '';
+    $('btn-gemini').disabled = false;
+    $('btn-gemini').textContent = '✨ Explain with Gemini';
     $('quiz-progress-bar').style.width = (((Q.i + 1) / n) * 100) + '%';
     $('quiz-q-counter').textContent = 'Question ' + (Q.i + 1) + ' of ' + n;
     $('quiz-pass-requirement').textContent = Q.mode === 'test' ? 'Pass: 7/10 correct' : (Q.mode === 'daily' ? 'Goal: Complete Session' : 'Bonus Round');
@@ -885,11 +908,13 @@
     var q = QS[Q.qs[Q.i]];
     var btns = box.querySelectorAll('button');
     for (var i = 0; i < btns.length; i++) { btns[i].disabled = true; if (btns[i]._ok) btns[i].classList.add('option-correct'); }
+    Q.chosen = opt.t;
     if (opt.ok) {
       Q.correct++; Q.xpGain += XP[q[1]]; sfxGood();
       $('fb-title').textContent = 'Correct! 🎉';
     } else {
       btn.classList.add('option-wrong'); sfxBad();
+      Q.missed.push(q[2] + ' (correct answer: ' + q[3][q[4]] + ')');
       $('fb-title').textContent = 'Wrong answer 😅';
     }
     $('fb-text').textContent = q[5];
@@ -950,6 +975,12 @@
     $('res-streak').textContent = S.streak + ' 🔥';
     $('res-fact').textContent = r.win ? 'Fun fact: Just 10 minutes a day adds up to 1,800+ new questions a year!' : '';
     $('res-fact').classList.toggle('hidden', !r.win);
+    lastMissed = Q.missed.slice();
+    $('gemini-tips-out').classList.add('hidden');
+    $('gemini-tips-out').textContent = '';
+    $('btn-gemini-tips').disabled = false;
+    $('btn-gemini-tips').textContent = '✨ Get Gemini study tips for missed questions';
+    $('btn-gemini-tips').classList.toggle('hidden', lastMissed.length === 0);
     Q = null;
     show('screen-result');
     renderHome();
@@ -1005,8 +1036,97 @@
   });
 
   /* ------------------------------------------------------------------
+     GEMINI API (optional): explanations + study tips
+     The user's own API key is stored only in this browser (localStorage).
+  ------------------------------------------------------------------ */
+  var GKEY = 'globestreak7_gemini_key';
+  var MKEY = 'globestreak7_gemini_model';
+  var GEMINI_MODELS = ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
+  var lastMissed = [];
+
+  function getKey() { try { return localStorage.getItem(GKEY) || ''; } catch (e) { return ''; } }
+  function setKey(k) { try { if (k) localStorage.setItem(GKEY, k); else localStorage.removeItem(GKEY); } catch (e) {} }
+
+  function updateGem() {
+    var has = !!getKey();
+    $('gem-status').textContent = has ? 'Connected ✓' : 'Not connected';
+    $('gem-status').className = 'text-[10px] font-bold ' + (has ? 'text-emerald-300' : 'text-amber-300');
+    $('gem-clear').classList.toggle('hidden', !has);
+    $('gem-key').value = '';
+    $('gem-key').placeholder = has ? 'Key saved. Paste a new one to replace' : 'Paste Gemini API key';
+  }
+
+  function askGemini(prompt) {
+    var key = getKey();
+    if (!key) return Promise.reject(new Error('NO_KEY'));
+    var pref = null;
+    try { pref = localStorage.getItem(MKEY); } catch (e) {}
+    var list = pref ? [pref].concat(GEMINI_MODELS.filter(function (m) { return m !== pref; })) : GEMINI_MODELS;
+
+    function tryModel(i) {
+      if (i >= list.length) return Promise.reject(new Error('No Gemini model responded. Please try again later.'));
+      return fetch('https://generativelanguage.googleapis.com/v1beta/models/' + list[i] + ':generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      }).then(function (r) {
+        if (r.status === 404) return tryModel(i + 1);
+        return r.json().then(function (j) {
+          if (!r.ok) throw new Error((j && j.error && j.error.message) || ('Request failed (' + r.status + ')'));
+          var parts = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
+          var t = parts ? parts.map(function (p) { return p.text || ''; }).join('') : '';
+          if (!t) throw new Error('Gemini returned an empty answer.');
+          try { localStorage.setItem(MKEY, list[i]); } catch (e) {}
+          return t.replace(/\*\*/g, '').replace(/^\s*[*#]+\s?/gm, '• ').trim();
+        });
+      });
+    }
+    return tryModel(0);
+  }
+
+  function runGemini(btn, out, prompt, idleLabel) {
+    out.classList.remove('hidden');
+    if (!getKey()) {
+      out.textContent = 'Add your free Gemini API key on the Home screen first (get one at aistudio.google.com).';
+      return;
+    }
+    btn.disabled = true; btn.textContent = '✨ Gemini is thinking...';
+    out.textContent = '...';
+    askGemini(prompt).then(function (t) {
+      out.textContent = t; btn.textContent = idleLabel; btn.disabled = false;
+    }).catch(function (e) {
+      out.textContent = 'Gemini error: ' + (e && e.message ? e.message : 'something went wrong') + '. Check your API key and internet, then try again.';
+      btn.textContent = idleLabel; btn.disabled = false;
+    });
+  }
+
+  $('btn-gemini').addEventListener('click', function () {
+    if (!Q) return;
+    var q = QS[Q.qs[Q.i]];
+    var prompt = 'You are a friendly general knowledge tutor. Quiz question: "' + q[2] + '" Correct answer: "' + q[3][q[4]] +
+      '". The player chose: "' + Q.chosen + '". In at most 3 short sentences, explain in simple English why the correct answer is right, ' +
+      'then add one interesting related fact. Plain text only, no markdown.';
+    runGemini($('btn-gemini'), $('gemini-out'), prompt, '✨ Explain with Gemini');
+  });
+
+  $('btn-gemini-tips').addEventListener('click', function () {
+    if (!lastMissed.length) return;
+    var prompt = 'A player just finished a general knowledge quiz and missed these questions:\n- ' + lastMissed.join('\n- ') +
+      '\nGive 3 short, practical study tips in simple English (one line each) to remember these topics, then one short motivating sentence. Plain text only, no markdown.';
+    runGemini($('btn-gemini-tips'), $('gemini-tips-out'), prompt, '✨ Get Gemini study tips for missed questions');
+  });
+
+  $('gem-save').addEventListener('click', function () {
+    var k = $('gem-key').value.trim();
+    if (!k) { toast('Paste your Gemini API key first'); return; }
+    setKey(k); updateGem(); toast('Gemini key saved in this browser ✨');
+  });
+  $('gem-clear').addEventListener('click', function () { setKey(''); updateGem(); toast('Gemini key removed'); });
+
+  /* ------------------------------------------------------------------
      INIT
   ------------------------------------------------------------------ */
+  updateGem();
   var missedOnLoad = checkMissed();
   renderHome();
   if (missedOnLoad) toast('You missed a day, your streak was reset 💔');
